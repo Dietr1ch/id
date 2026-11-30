@@ -74,6 +74,24 @@ in
         }; # ..systemd.tmpfiles.settings."11-agents"
       }; # ..systemd.tmpfiles.settings
     }; # ..systemd.tmpfiles
+
+    # https://search.nixos.org/options?channel=unstable&query=systemd.slices
+    slices = {
+      # user-$BOT_UID.slice
+      "user-${toString config.users.users.${bot}.uid}" = {
+
+        # https://www.freedesktop.org/software/systemd/man/systemd.slice.html
+        # https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html
+        sliceConfig = {
+          # https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html#MemoryMax=bytes
+          MemoryMax = "70%";
+          # https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html#CPUWeight=weight
+          CPUWeight = 60;
+          # https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html#IOWeight=weight
+          IOWeight = 60;
+        }; # ..systemd.slices."$BOT-$BOT_UID".sliceConfig
+      }; # ..systemd.slices."$BOT-$BOT_UID"
+    }; # ..systemd.slices
   }; # ..systemd
 
   security = {
