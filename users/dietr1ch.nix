@@ -71,6 +71,7 @@
     }; # ..services.postgresqlBackup
 
     nginx = {
+      # /etc/nginx/nginx.conf
       virtualHosts = {
         # dietr1ch.$HOSTNAME.$DOMAIN
         "dietr1ch.${config.networking.hostName}.${config.networking.domain}" = {
@@ -83,8 +84,24 @@
             ];
 
           root = "/srv/web/users/dietr1ch";
+
+          extraConfig = ''
+            # Id (~/Projects/id/users/dietr1ch.nix)
+            # --
+            keepalive_timeout 300;
+            sendfile           on;
+            sendfile_max_chunk 10000M;
+            tcp_nodelay       on;
+            tcp_nopush on;
+          '';
         };
       };
     }; # ..services.nginx
   }; # ..services
+
+  networking = {
+    extraHosts = ''
+      127.0.0.1 dietr1ch.${config.networking.hostName}.${config.networking.domain}
+    '';
+  }; # ..networking
 }
