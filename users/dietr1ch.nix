@@ -17,17 +17,15 @@
           "wheel" # Enable ‘sudo’ for the user.
           "users" # Regular users
           "phys" # Users with physical access
-
-          "i2c"
-
-          "audio" # Allow playing music
-          "gamemode" # Run games
-          "libvirtd" # Manage libvirt VMs
-          "wireshark" # Allow capturing network traffic
-          "openrazer" # Allow interacting with the openrazer daemon
-
-          config.services.kubo.group # Allow using IPFS/kubo
-        ];
+        ]
+        ++ lib.optionals config.hardware.i2c.enable [ "i2c" ]
+        ++ lib.optionals config.hardware.openrazer.enable [ "openrazer" ] # Allow interacting with the openrazer daemon
+        ++ lib.optionals config.services.pipewire.enable [ "audio" ] # Allow playing music
+        ++ lib.optionals config.programs.gamemode.enable [ "gamemode" ] # Run games
+        ++ lib.optionals config.programs.wireshark.enable [ "wireshark" ] # Allow capturing network traffic
+        ++ lib.optionals config.virtualisation.libvirtd.enable [ "libvirtd" ] # Manage libvirt VMs
+        ++ lib.optionals config.services.kubo.enable [ config.services.kubo.group ] # Allow using IPFS/kubo
+        ++ lib.optionals config.services.netbird.clients."home".ui.enable [ "netbird-home" ];
 
         openssh.authorizedKeys.keys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE9dq6A5RuKMN7aQkkaDU66DrHf+XYWM6Ligk2R8ufza dietr1ch@flock"
@@ -59,15 +57,11 @@
           };
         }
       ];
-      ensureDatabases = [
-        "dietr1ch"
-      ];
+      ensureDatabases = [ "dietr1ch" ];
     }; # ..services.postgresql
 
     postgresqlBackup = {
-      databases = [
-        "dietr1ch"
-      ];
+      databases = [ "dietr1ch" ];
     }; # ..services.postgresqlBackup
 
     nginx = {
