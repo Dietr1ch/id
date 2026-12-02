@@ -25,6 +25,7 @@
         ++ lib.optionals config.programs.wireshark.enable [ "wireshark" ] # Allow capturing network traffic
         ++ lib.optionals config.virtualisation.libvirtd.enable [ "libvirtd" ] # Manage libvirt VMs
         ++ lib.optionals config.services.kubo.enable [ config.services.kubo.group ] # Allow using IPFS/kubo
+        ++ lib.optionals config.networking.networkmanager.enable [ "networkmanager" ]
         ++ lib.optionals config.services.netbird.clients."home".ui.enable [ "netbird-home" ];
 
         openssh.authorizedKeys.keys = [
