@@ -26,7 +26,7 @@
         ++ lib.optionals config.virtualisation.libvirtd.enable [ "libvirtd" ] # Manage libvirt VMs
         ++ lib.optionals config.services.kubo.enable [ config.services.kubo.group ] # Allow using IPFS/kubo
         ++ lib.optionals config.networking.networkmanager.enable [ "networkmanager" ]
-        ++ lib.optionals config.services.netbird.clients."home".ui.enable [ "netbird-home" ];
+        ++ map (x: "netbird-${x}") (lib.attrNames config.services.netbird.clients);
 
         openssh.authorizedKeys.keys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIE9dq6A5RuKMN7aQkkaDU66DrHf+XYWM6Ligk2R8ufza dietr1ch@flock"
