@@ -35,6 +35,7 @@
 
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA2DTbQTAQrBEH7mkRu2R9kZ7vwViKqUr7eYQsJV6203 dietr1ch@sigabrt"
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMtQhzl7ihtsn0LMXhcKcjLnqQpoGS+D2vwz4OMkTBck dietr1ch@sigterm"
+          "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCL+nRz4CnpvikjCbOtyMpgczN47GfiwQZS3RbKvfxE+mlgmJ2dq3RUs+wHxFu4hKHuGK4XQBqyGofMPK5LmqOSJlgHJchL+m+zQ0qZAs2LmSmdqC7P4zUcloaqHXizQsfAsHPwLyFGgiT5QVUigDLeJXxCemEVCuJUS7+NXWZrRs1en3N9K2p4XiTp6a/Ck3GEGx+jBHtXYYWd3cffXX9lnpjCGE46GLQe+IQYrLuBeLNoTp2M9yKyyKFRtaG5TItj0AZ9pBdqBlqNYcMTCDcDvyzP0n/yT1ZaigjtaE1bSqf2fAL2WRe1o7cmuwwzkXHDlhbmTXO+Ye5wuNuUVhfh/37X5oNU9OujzaIsiOObkIdoU/JUxID3Gk7ntnw27U7qMgGITGCCR/YHDg1cd3jkSi3gKX8nmcFq81a4yvCo4kabsL1K72fTV1oRHYwF8EKhXWO8fWOKXey4EDRa3nPLu1XiIq/FhIJjkH+FCsxjaxHl69W0F0dLB0fIUNzPJKNokrdBx51a3p2kIHbjwyQSQcb1gdtMk2KptUWqonrFidhlBZX66qinGWajNaoTqoGiHU0hHoO7O7T9JoHcuUwOS4CjWw+pnA4HfpcmEnZIKF/S7nfxzZYdS4QqBqDYlhnhwblurGuAr/V+OrKCXX3VtQrMUJEwercFg7S7swfGyQ== dietr1ch@sigterm"
         ];
       };
     };
