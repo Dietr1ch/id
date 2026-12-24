@@ -23,6 +23,8 @@ in
         uid = config.users.users.${user}.uid + uid_bot_offset;
         isSystemUser = true;
 
+        linger = true;
+
         # NOTE: This pretends that $USER is homed at /home/$USER
         home = "/home/.${user}";
         createHome = true;
