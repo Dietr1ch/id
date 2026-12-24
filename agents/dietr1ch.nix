@@ -33,6 +33,10 @@ in
           "agents"
           shared_group
         ];
+
+        openssh.authorizedKeys.keys = [
+          # "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCoOE3o8GYRARDQiTHy9+oeGnWCJh2iwwMuOuoufJawn36cqTVMnnd0JNL89XN0RlJTbY8WzlHrr9vZ3cc0VMF+dumi80ki99Pw2wlb946STy2GvSckS5IJvkkwoIHGSPJJObkGMEfTCHHWilST9ckQ5RUpcI54mcxmx0hYthWwE2B6I+Cojf8PiFPh7kt3G+5Flgt0Kgy2PuXPsbHV9PRmR64wRno71zW3ZbLJL/giExEUir1+o6WTubEIR+4DTakxJMWG6clO2pjxrsZSIhsvmJkrSifI2X9NthbzDsXHL8pjp+W0MgHkRAsNtzt4vcLlo77xt3SB28jtXKf6sZKAsgWMXFktm8XvKNk9E0zqSPl6PtG1Gj9Swh10j2btUrO016DtpiBVuHdQ5TGgNOkLBD9HblZ7k+L83+nDNtY7Xtnhiy0ExfgrSUEnevLZwkxJPF0/jFu8bY96sfcNTsoiMjWWxPaLSNPrzzbd6ZnXCs2NEiyO/gYkgLDGqzXKxAQgNk4S2MJQAVSgA6PviTSkrGBZdBLZtsx9BknBqaiU81/7noMzDZisU4lShg/QZhsmSq7fqzhzYOJq4GbS1eJMABzBfokPjiRQWLPjlkqgobS++ZLnP6Z7EZIbQpEdUeWLWO2bg1NdRFOUj6rAX6K5i5uzTUUBUt1GJcFBIi5RjQ== dietr1ch-bot@flock"
+        ];
       }; # ..users.users."${bot}"
     }; # ..users.users
 
