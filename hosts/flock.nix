@@ -1,6 +1,18 @@
-[33mWarning: Bare invocation of nixfmt is deprecated. Use 'nixfmt -' for anonymous stdin.[39m
 { ... }:
 
+# Generate keys with,
+#
+#    ```fish
+#    begin
+#      sudo mkdir -p /root/.secrets/ssh
+#      sudo ssh-keygen \
+#          -a '128' \
+#          -t 'rsa' \
+#          -b '4096' \
+#          -C "nix_remote@$(hostname)" \
+#          -f /root/.secrets/ssh/nix_remote
+#    end
+#    ```
 {
   programs = {
     ssh = {
