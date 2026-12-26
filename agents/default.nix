@@ -1,6 +1,15 @@
 {
   imports = [ ./dietr1ch.nix ];
 
+  nix = {
+    settings = {
+      allowed-users = [
+        # Let agents reach the nix daemon
+        "@agents"
+      ];
+    };
+  };
+
   users = {
     groups = {
       "agents" = { }; # ..users.groups."agents"
