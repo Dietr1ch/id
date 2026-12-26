@@ -25,8 +25,7 @@ in
 
         linger = true;
 
-        # NOTE: This pretends that $USER is homed at /home/$USER
-        home = "/home/.${user}";
+        home = "/agents/${user}";
         createHome = true;
         homeMode = "750";
 
