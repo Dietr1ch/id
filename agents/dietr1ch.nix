@@ -22,6 +22,7 @@ in
 
         uid = config.users.users.${user}.uid + uid_bot_offset;
         isSystemUser = true;
+        useDefaultShell = true;
 
         linger = true;
 
